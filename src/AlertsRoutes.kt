@@ -21,9 +21,14 @@ val ALERT_COLUMNS = listOf("id", "module", "lectureTime", "oldRoom", "newRoom", 
  * - GET /alerts/new shows the form for posting a room change
  * - POST /alerts saves a new alert and redirects to the list
  */
+
+/** Returns [alerts] sorted so the most recently posted comes first. */
+fun newestFirst(alerts: List<Map<String, String>>) =
+    alerts.sortedByDescending {it["postedAt"]}
+
 fun Route.alertsRoutes(store: CsvStore = CsvStore("data/alerts.csv", ALERT_COLUMNS)) {
     get("/alerts") {
-        val alerts = store.readAll()
+        val alerts = newestFirst(store.readAll())
         call.respondTemplate("alerts/list.peb", mapOf("alerts" to alerts))
     }
     get("/alerts/new") {
