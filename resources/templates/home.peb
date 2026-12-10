@@ -4,6 +4,14 @@
 <h1>UniLeeds+</h1>
 <p>Everything you need at the University of Leeds, in one place.</p>
 
+{% if latestAlert is not null %}
+<article>
+  <header><strong>Room change: {{ latestAlert.module }}</strong> · {{ latestAlert.lectureTime }}</header>
+  <p>Now in <strong>{{ latestAlert.newRoom }}</strong> (was <s>{{ latestAlert.oldRoom }}</s>).</p>
+  <a href="/alerts">See all alerts</a>
+</article>
+{% endif %}
+
 {% if features is empty %}
   <article>
     <p><em>No features yet. Add yours to <code>src/Features.kt</code>.</em></p>

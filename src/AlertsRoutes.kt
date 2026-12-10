@@ -14,6 +14,7 @@ import java.time.format.DateTimeFormatter
 
 /** Column names for data/alerts.csv. */
 val ALERT_COLUMNS = listOf("id", "module", "lectureTime", "oldRoom", "newRoom", "postedAt")
+val ALERTS_STORE = CsvStore("data/alerts.csv", ALERT_COLUMNS)
 
 /**
  * Alerts routes:
@@ -26,7 +27,7 @@ val ALERT_COLUMNS = listOf("id", "module", "lectureTime", "oldRoom", "newRoom", 
 fun newestFirst(alerts: List<Map<String, String>>) =
     alerts.sortedByDescending {it["postedAt"]}
 
-fun Route.alertsRoutes(store: CsvStore = CsvStore("data/alerts.csv", ALERT_COLUMNS)) {
+fun Route.alertsRoutes(store: CsvStore = ALERTS_STORE) {
     get("/alerts") {
         val alerts = newestFirst(store.readAll())
         call.respondTemplate("alerts/list.peb", mapOf("alerts" to alerts))
