@@ -40,6 +40,15 @@ class CsvStoreTest : FreeSpec({
         store.readAll().single()["note"] shouldBe awkward
     }
 
+    "append works on a hand-written file with no line break at the end" {
+        val dir = Files.createTempDirectory("csvstore").toFile()
+        val file = File(dir, "test.csv")
+        file.writeText("id,name,note\n1,a,first")
+        val store = CsvStore(file.path, listOf("id", "name", "note"))
+        store.append(mapOf("id" to "2", "name" to "b", "note" to "second"))
+        store.readAll().map { it["name"] } shouldBe listOf("a", "b")
+    }
+
     "find returns only matching records" {
         val store = newStore()
         store.append(mapOf("id" to "1", "name" to "a"))
