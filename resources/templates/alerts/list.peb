@@ -1,0 +1,6 @@
+{% extends "base.peb" %}
+    {% block title %}Alerts{% endblock %}
+{% block main %}
+<h1>Alerts</h1>
+<p>No alerts yet.</p>
+{% endblock %}

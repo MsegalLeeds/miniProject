@@ -13,6 +13,7 @@ import io.ktor.server.routing.routing
 fun Application.configureRouting() {
     routing {
         homeRoutes()
+        alertsRoutes()
 
         // Register each feature's routes here, one line per feature, e.g.
         // roomBookingRoutes()
