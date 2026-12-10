@@ -1,6 +1,20 @@
-{% extends "base.peb" %}
-    {% block title %}Alerts{% endblock %}
-{% block main %}
+    {% extends "base.peb" %}
+        {% block title %}Alerts{% endblock %}
+    {% block main %}
 <h1>Alerts</h1>
-<p>No alerts yet.</p>
+<p>Room changes for your lectures.</p>
+
+{% if alerts is empty %}
+  <p>There are no room changes.</p>
+{% else %}
+        {% for alert in alerts %}
+  <article>
+    <header><strong>{{ alert.module }}</strong> · {{ alert.lectureTime }}</header>
+    <p>Room changed from <s>{{ alert.oldRoom }}</s> to <strong>{{ alert.newRoom }}</strong>.</p>
+    <small>Posted {{ alert.postedAt }}</small>
+  </article>
+  {% endfor %}
+    {% endif %}
+
+<p><small><a href="/alerts/new">Staff: post a room change</a></small></p>
 {% endblock %}
