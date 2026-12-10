@@ -63,6 +63,10 @@ class CsvStore(path: String, val columns: List<String>) {
         if (!file.exists() || file.length() == 0L) {
             file.parentFile?.mkdirs()
             file.writeText(toCsvLine(columns))
+        } else if (!file.readText().endsWith("\n")) {
+            // Files edited by hand often have no line break at the end; without
+            // one, the new record would be joined onto the last line.
+            file.appendText("\n")
         }
         file.appendText(toCsvLine(columns.map { record[it] ?: "" }))
     }
