@@ -2,7 +2,6 @@
  * Routes for the alerts feature: room changes and other notices.
  */
 
-
 import io.ktor.server.pebble.respondTemplate
 import io.ktor.server.request.receiveParameters
 import io.ktor.server.response.respondRedirect
@@ -14,7 +13,13 @@ import java.time.format.DateTimeFormatter
 
 /** Column names for data/alerts.csv. */
 val ALERT_COLUMNS = listOf("id", "module", "lectureTime", "oldRoom", "newRoom", "postedAt")
+
+/** The CSV file alerts are read from and saved to. */
 val ALERTS_STORE = CsvStore("data/alerts.csv", ALERT_COLUMNS)
+
+/** Returns [alerts] sorted so the most recently posted comes first. */
+fun newestFirst(alerts: List<Map<String, String>>) =
+    alerts.sortedByDescending { it["postedAt"] }
 
 /**
  * Alerts routes:
@@ -22,11 +27,6 @@ val ALERTS_STORE = CsvStore("data/alerts.csv", ALERT_COLUMNS)
  * - GET /alerts/new shows the form for posting a room change
  * - POST /alerts saves a new alert and redirects to the list
  */
-
-/** Returns [alerts] sorted so the most recently posted comes first. */
-fun newestFirst(alerts: List<Map<String, String>>) =
-    alerts.sortedByDescending {it["postedAt"]}
-
 fun Route.alertsRoutes(store: CsvStore = ALERTS_STORE) {
     get("/alerts") {
         val alerts = newestFirst(store.readAll())

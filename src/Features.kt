@@ -19,6 +19,5 @@ data class FeatureLink(
 
 /** Every feature in the app. Add yours here (one line each). */
 val FEATURES: List<FeatureLink> = listOf(
-    // FeatureLink("Room booking", "/rooms", "Find and book a free study room."),
     FeatureLink("Alerts", "/alerts", "See room changes for your lectures."),
 )
