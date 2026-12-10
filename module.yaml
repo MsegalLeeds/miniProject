@@ -1,0 +1,21 @@
+# UniLeeds replacement - COMP2850 mini project
+
+product: jvm/app
+
+settings:
+  jvm:
+    mainClass: ApplicationKt
+  ktor: enabled
+
+dependencies:
+  - $ktor.server.config.yaml
+  - $ktor.server.core
+  - $ktor.server.netty
+  - $ktor.server.pebble
+  - $libs.logback.classic
+
+test-dependencies:
+  - $ktor.server.testHost
+  - $libs.kotest.assertions.core
+  - $libs.kotest.framework
+  - $libs.kotest.runner: runtime-only
