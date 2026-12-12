@@ -1,0 +1,9 @@
+product: jvm/app
+
+dependencies:
+  - $libs.exposed.core
+  - $libs.exposed.dao
+  - $libs.exposed.jdbc
+  - $libs.h2: runtime-only
+  - $libs.password4j
+  - $libs.logback.classic: runtime-only

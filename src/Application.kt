@@ -11,6 +11,7 @@ import io.ktor.server.application.Application
 fun Application.module() {
     configureTemplates()
     configureRouting()
+    configureAuthentication()
 }
 
 /** Starts the Netty server using the settings in application.yaml. */

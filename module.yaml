@@ -6,6 +6,8 @@ settings:
   jvm:
     mainClass: ApplicationKt
   ktor: enabled
+  kotlin:
+    serialization: json
 
 dependencies:
   - $ktor.server.config.yaml
@@ -13,9 +15,13 @@ dependencies:
   - $ktor.server.netty
   - $ktor.server.pebble
   - $libs.logback.classic
+  - $ktor.server.auth
+  - $ktor.server.sessions
+
 
 test-dependencies:
   - $ktor.server.testHost
   - $libs.kotest.assertions.core
   - $libs.kotest.framework
   - $libs.kotest.runner: runtime-only
+  
