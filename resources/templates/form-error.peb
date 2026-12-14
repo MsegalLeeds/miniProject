@@ -1,0 +1,3 @@
+{% if error is not empty %}
+<p style="color: red">{{ error }}</p>
+{% endif %}

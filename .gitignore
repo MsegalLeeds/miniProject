@@ -11,4 +11,8 @@ out/
 *.iml
 .venv/
 venv/
-h2.jar/
+h2.jar
+# Secrets / local data
+session_keys.txt
+*.mv.db
+*.trace.db

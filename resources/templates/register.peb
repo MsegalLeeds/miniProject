@@ -1,5 +1,5 @@
 {% extends "base.peb" %}
-{% block content %}
+{% block main %}
 <h1>New User Registration</h1>
 <p>Register here with a username and password, or return to the
 <a href="/">home page</a>.</p>
@@ -9,7 +9,7 @@
   <li>Valid username characters are letters, digits and the underscore</li>
   <li>Passwords must be a minimum of 8 characters, none of which can be whitespace</li>
 </ul>
-<form actions="/register" method="POST">
+<form action="/register" method="POST">
   {% include "form-fields.peb" %}
   <input type="submit" value="Register">
 </form>

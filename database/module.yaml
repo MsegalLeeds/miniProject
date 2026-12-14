@@ -1,9 +1,11 @@
-product: jvm/app
+product: jvm/lib
+
+settings:
+  ktor: enabled
 
 dependencies:
-  - $libs.exposed.core
-  - $libs.exposed.dao
-  - $libs.exposed.jdbc
+  - $ktor.server.auth: exported
+  - $libs.exposed.core: exported
+  - $libs.exposed.jdbc: exported
   - $libs.h2: runtime-only
   - $libs.password4j
-  - $libs.logback.classic: runtime-only

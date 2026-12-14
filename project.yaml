@@ -1,0 +1,3 @@
+modules:
+  - . # Root module implied but, i put it here to clearly show all modules
+  - database

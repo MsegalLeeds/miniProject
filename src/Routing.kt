@@ -1,94 +1,86 @@
-/**
- * Top-level routing. Shared pages live here; each feature keeps its own
- * routes in its own file and is registered below.
- */
-
 import io.ktor.server.application.Application
-import io.ktor.server.application.log               // application.log
-import io.ktor.server.auth.UserPasswordCredential   // from ktor-server-auth
-import io.ktor.server.auth.authenticate             // authenticate() { }
+import io.ktor.server.application.log               
+import io.ktor.server.auth.UserPasswordCredential   
+import io.ktor.server.auth.authenticate             
 import io.ktor.server.pebble.respondTemplate
-import io.ktor.server.request.receiveParameters     // reading form data
+import io.ktor.server.request.receiveParameters    
 import io.ktor.server.response.respondRedirect
 import io.ktor.server.routing.RoutingCall
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
-import io.ktor.server.util.getOrFail                // formParams.getOrFail()
+import io.ktor.server.util.getOrFail      
+import io.ktor.server.auth.UserIdPrincipal
+import io.ktor.server.auth.principal
+import io.ktor.server.sessions.*   
 
-/** Registers the home page and every feature's routes. */
+// configures the application routing
 fun Application.configureRouting() {
     routing {
-        get("/") { call.homePage() }
+        get("/") { call.homePage() } 
         get("/register") { call.registrationPage() }
         post("/register") { call.registerUser() }
         get("/login") { call.loginPage() }
-        authenticate("auth-form") {
-            post("/login") { call.login() }
+        authenticate("auth-form") { // runs authentication.kt -> auth-form which checks details againt DB
+            post("/login") { call.login() } // then allows user to log in
         }
         authenticate("auth-session") {
-            get("/private") { call.privatePage() }
+            get("/private") { call.privatePage() } 
             get("/logout") { call.logout() }
         }
     }
 }
 
 suspend fun RoutingCall.homePage() {
-    respondTemplate("home.peb", model = mapOf("users" to CredentialsTable.size))
+    respondTemplate("home.peb", model = emptyMap()) // just loads the pebble home page to give you a wider interface to log in or sign up
 }
 
 suspend fun RoutingCall.registrationPage() {
-    respondTemplate("register.peb", model = emptyMap())
+    respondTemplate("register.peb", model = emptyMap()) // loads the registration pebble page 
 }
 
 suspend fun RoutingCall.registerUser() {
-    val credentials = getCredentials()
-    val result = runCatching {
-        addUser(credentials)
+    val credentials = getCredentials() // gets username and password (from line 57-62)
+    val result = runCatching {  // runCatching catches any errors that come from function below 
+        addUser(credentials) // attempts to add params to DB, addUser function checks for requirements
     }
-    if (result.isSuccess) {
-        application.log.info("User ${credentials.name} registered")
-        respondRedirect("/")
+    if (result.isSuccess) { // if no errors thrown
+        application.log.info("User ${credentials.name} registered") // prints to terminal 
+        respondRedirect("/") // brings user back to homepage to show registration has been approved
     }
     else {
-        val error = result.exceptionOrNull()?.message ?: ""
-        respondTemplate("register.peb", model = mapOf("error" to error))
+        val error = result.exceptionOrNull()?.message ?: "" // creates error message
+        respondTemplate("register.peb", model = mapOf("error" to error)) // prints error message onto webpage
     }
 }
 
-suspend fun RoutingCall.getCredentials(): UserPasswordCredential {
-    val formParams = receiveParameters()
-    val username = formParams.getOrFail("username")
-    val password = formParams.getOrFail("password")
+suspend fun RoutingCall.getCredentials(): UserPasswordCredential { 
+    val formParams = receiveParameters() // uses built in ktor function to extract body from post request
+    val username = formParams.getOrFail("username") // extracts username, getorfail means it only succeeds if it exists
+    val password = formParams.getOrFail("password") // extracts password
     return UserPasswordCredential(username, password)
 }
 
 
 suspend fun RoutingCall.loginPage() {
-    respondTemplate("login.peb", model = emptyMap())
+    val error = if (request.queryParameters["error"] != null) "Invalid username or password" else "" // creates error message
+    respondTemplate("login.peb", model = mapOf("error" to error)) // prints error message onto webpage
 }
 
 
-suspend fun ApplicationCall.login() {
-    val username = principal<UserIdPrincipal>()?.name.toString()
-    application.log.info("User $username logged in")
-    sessions.set(UserSession(username, 1))
+suspend fun RoutingCall.login() {
+    val username = principal<UserIdPrincipal>()?.name ?: return respondRedirect("/login") // get username from UserIdPrincipal
+    application.log.info("User $username logged in") // prints error message to terminal
+    sessions.set(UserSession(username, 1)) // creates the session for the user 
     respondRedirect("/private")
 }
 
-suspend fun RoutingCall.private() {
-    respondTemplate("private.peb", model = emptyMap())
+suspend fun RoutingCall.privatePage() {
+    respondTemplate("privatePage.peb", model = emptyMap()) // loads private page
 }
 
 
 suspend fun RoutingCall.logout() {
-    sessions.clear<UserSession>()
-    respondRedirect("/")
+    sessions.clear<UserSession>() // clears user session if log out button is pressed
+    respondRedirect("/") // returns user to home page
 }
-
-/** GET / shows the home page with a card for every feature in [FEATURES]. */
-// fun Route.homeRoutes() {
-//     get("/") {
-//         call.respondTemplate("home.peb", mapOf("features" to FEATURES))
-//     }
-// }

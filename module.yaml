@@ -17,7 +17,7 @@ dependencies:
   - $libs.logback.classic
   - $ktor.server.auth
   - $ktor.server.sessions
-
+  - ./database
 
 test-dependencies:
   - $ktor.server.testHost
