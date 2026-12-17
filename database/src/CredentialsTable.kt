@@ -3,13 +3,12 @@ import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.*
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
-import java.security.MessageDigest
 import com.password4j.Password
 import io.ktor.server.auth.UserPasswordCredential
 
 const val MAX_VARCHAR_LENGTH = 30
 
-object CredentialsTable : IntIdTable() { // creates the credentials table with username and password
+object CredentialsTable : IntIdTable() { // defines the credentials table with username and password
     val username = varchar("username", MAX_VARCHAR_LENGTH).uniqueIndex() 
     val hashedPassword = varchar("hashedPassword", 255)
 }
@@ -39,6 +38,6 @@ fun addUser(cred: UserPasswordCredential) {
 fun checkUser(cred: UserPasswordCredential): Boolean = transaction(CredentialsDatabase.db) {
     val row = CredentialsTable.selectAll()
         .where { CredentialsTable.username eq cred.name } // selects row where username matches
-        .singleOrNull() ?: return@transaction false // checks if 1 or exists or not, if not then return false
+        .singleOrNull() ?: return@transaction false // checks if exactly 1 or exists otherwise return null
     Password.check(cred.password, row[CredentialsTable.hashedPassword]).withScrypt() // checks stored hash vs newly generated hash
 }
