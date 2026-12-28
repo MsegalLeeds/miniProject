@@ -13,15 +13,22 @@ import io.ktor.server.routing.routing
 fun Application.configureRouting() {
     routing {
         homeRoutes()
+        alertsRoutes()
 
-        // Register each feature's routes here, one line per feature, e.g.
-        // roomBookingRoutes()
     }
 }
 
-/** GET / shows the home page with a card for every feature in [FEATURES]. */
+/**
+ * GET / shows the home page: the latest alert (if any) and a card for
+ * every feature in [FEATURES].
+ */
 fun Route.homeRoutes() {
     get("/") {
-        call.respondTemplate("home.peb", mapOf("features" to FEATURES))
+        val latestAlert = newestFirst(ALERTS_STORE.readAll()).firstOrNull()
+        val model = mutableMapOf<String, Any>("features" to FEATURES)
+        if (latestAlert != null) {
+            model["latestAlert"] = latestAlert
+        }
+        call.respondTemplate("home.peb", model)
     }
 }

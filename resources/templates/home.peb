@@ -1,20 +1,28 @@
 {# Home page: one card per feature listed in src/Features.kt #}
-{% extends "base.peb" %}
+    {% extends "base.peb" %}
 {% block main %}
 <h1>UniLeeds+</h1>
 <p>Everything you need at the University of Leeds, in one place.</p>
 
-{% if features is empty %}
+{% if latestAlert is not null %}
+<article>
+  <header><strong>Room change: {{ latestAlert.module }}</strong> · {{ latestAlert.lectureTime }}</header>
+  <p>Now in <strong>{{ latestAlert.newRoom }}</strong> (was <s>{{ latestAlert.oldRoom }}</s>).</p>
+  <a href="/alerts">See all alerts</a>
+</article>
+{% endif %}
+
+    {% if features is empty %}
   <article>
     <p><em>No features yet. Add yours to <code>src/Features.kt</code>.</em></p>
   </article>
 {% else %}
-  {% for feature in features %}
+        {% for feature in features %}
   <article>
     <header><strong>{{ feature.name }}</strong></header>
     <p>{{ feature.description }}</p>
     <a role="button" href="{{ feature.path }}">Open</a>
   </article>
   {% endfor %}
-{% endif %}
+    {% endif %}
 {% endblock %}
