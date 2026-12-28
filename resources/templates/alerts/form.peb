@@ -1,0 +1,26 @@
+    {% extends "base.peb" %}
+        {% block title %}Post a room change{% endblock %}
+    {% block main %}
+<h1>Staff: post a room change</h1>
+<p>Students taking this module will see the change on their alerts page.</p>
+
+{% if error %}
+  <p><mark>{{ error }}</mark></p>
+{% endif %}
+
+<form action="/alerts" method="POST">
+  <label>Module code
+    <input name="module" placeholder="COMP2850" required>
+  </label>
+  <label>Lecture date and time
+    <input name="lectureTime" type="datetime-local" required>
+  </label>
+  <label>Old room
+    <input name="oldRoom" required>
+  </label>
+  <label>New room
+    <input name="newRoom" required>
+  </label>
+  <button>Post room change</button>
+</form>
+{% endblock %}

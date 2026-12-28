@@ -57,7 +57,7 @@ userStories/          original persona and user story files
 |---|---|---|
 | Timetable | Zak ([@Zak06123](https://github.com/Zak06123)) | In progress |
 | Log in | Jonathan ([@CodePy3](https://github.com/CodePy3)) | Not started |
-| Alerts | Marc ([@MsegalLeeds](https://github.com/MsegalLeeds)) | Not started |
+| Alerts | Marc ([@MsegalLeeds](https://github.com/MsegalLeeds)) | Done |
 | Settings and portal | Ollie ([@OllieRae-Moore](https://github.com/OllieRae-Moore)) | Not started |
 
 ## Known issues
