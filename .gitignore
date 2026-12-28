@@ -9,3 +9,10 @@ out/
 .DS_Store
 *.class
 *.iml
+.venv/
+venv/
+h2.jar
+# Secrets / local data
+session_keys.txt
+*.mv.db
+*.trace.db

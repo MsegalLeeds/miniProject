@@ -1,0 +1,11 @@
+product: jvm/lib
+
+settings:
+  ktor: enabled
+
+dependencies:
+  - $ktor.server.auth: exported
+  - $libs.exposed.core: exported
+  - $libs.exposed.jdbc: exported
+  - $libs.h2: runtime-only
+  - $libs.password4j

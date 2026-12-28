@@ -16,6 +16,9 @@
     </ul>
     <ul>
       <li><a href="/">Home</a></li>
+      <li><a href="/login">Login</a></li>
+      <li><a href="/register">Register</a></li>
+      <li><a href="/private">Private</a></li>
     </ul>
   </nav>
 </header>
@@ -25,7 +28,9 @@
 </main>
 
 <footer class="container">
-  <small>COMP2850 mini project</small>
+   <ul>
+    <li><a href="/logout">Log Out</a></li>
+    </ul> 
 </footer>
 </body>
 </html>

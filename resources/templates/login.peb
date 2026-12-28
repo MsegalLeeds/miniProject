@@ -1,0 +1,11 @@
+{% extends "base.peb" %}
+{% block main %}
+<h1>Login</h1>
+<p>Login here with a username and password, or return to the
+<a href="/">home page</a>.</p>
+<form action="/login" method="POST">
+  {% include "form-fields.peb" %}
+  <input type="submit" value="Login">
+</form>
+{% include "form-error.peb" %}
+{% endblock %}

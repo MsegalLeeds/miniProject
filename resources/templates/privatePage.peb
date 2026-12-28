@@ -1,0 +1,6 @@
+{% extends "base.peb" %}
+{% block main %}
+
+<h1> PRIVATE PAGE </h1>
+
+{% endblock %}

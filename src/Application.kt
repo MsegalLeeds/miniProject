@@ -7,9 +7,10 @@
 
 import io.ktor.server.application.Application
 
-/** Sets up templates and routes. Called by Ktor when the server starts. */
+/** Sets up templates, authentication and routes. Called by Ktor when the server starts. */
 fun Application.module() {
     configureTemplates()
+    configureAuthentication()
     configureRouting()
 }
 
