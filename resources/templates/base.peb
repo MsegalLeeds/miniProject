@@ -18,7 +18,7 @@
       <li><a href="/">Home</a></li>
       <li><a href="/login">Login</a></li>
       <li><a href="/register">Register</a></li>
-      <li><a href="/private">Private</a></li>
+      <li><a href="/alerts">Alerts</a></li>
     </ul>
   </nav>
 </header>

@@ -53,7 +53,6 @@ fun Route.authRoutes() {
         post("/login") { call.login() } // then allows user to log in
     }
     authenticate("auth-session") {
-        get("/private") { call.privatePage() }
         get("/logout") { call.logout() }
     }
 }
@@ -95,11 +94,7 @@ suspend fun RoutingCall.login() {
     val username = principal<UserIdPrincipal>()?.name ?: return respondRedirect("/login") // get username from UserIdPrincipal
     application.log.info("User $username logged in") // prints login message to terminal
     sessions.set(UserSession(username, 1)) // creates the session for the user
-    respondRedirect("/private")
-}
-
-suspend fun RoutingCall.privatePage() {
-    respondTemplate("privatePage.peb", model = emptyMap()) // loads private page
+    respondRedirect("/")
 }
 
 
