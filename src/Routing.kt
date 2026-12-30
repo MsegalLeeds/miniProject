@@ -22,6 +22,7 @@ fun Application.configureRouting() {
         authRoutes()
         authenticate("auth-session") { // everything in here needs a logged-in session
             alertsRoutes()
+            portalRoutes()
         }
     }
 }

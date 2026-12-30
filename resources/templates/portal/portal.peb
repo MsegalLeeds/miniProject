@@ -1,0 +1,14 @@
+{%extends "base.peb"%}
+
+{%block title%} Student Portal {%endblock%}
+
+{%block main%}
+<h1> Student Portal <h1>
+
+{%for service in services%}
+<a href="{{service.url}}">{{service.name}}</a>
+
+{%endfor%}
+
+{%endblock main%}
+
