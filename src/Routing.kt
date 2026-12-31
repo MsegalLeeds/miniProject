@@ -22,6 +22,7 @@ fun Application.configureRouting() {
         authRoutes()
         authenticate("auth-session") { // everything in here needs a logged-in session
             alertsRoutes()
+            timetableRoutes()
         }
     }
 }
@@ -56,6 +57,8 @@ fun Route.authRoutes() {
         get("/logout") { call.logout() }
     }
 }
+
+
 
 suspend fun RoutingCall.registrationPage() {
     respondTemplate("register.peb", model = emptyMap()) // loads the registration pebble page
