@@ -1,0 +1,24 @@
+    {% extends "base.peb" %}
+
+        {% block title %}Timetable{% endblock %}
+    {% block main %}
+<h1>Timetable</h1>
+<p>{{ today }}</p>
+
+{% for lecture in lectures %}
+<article>
+  <header>
+    <h2>{{ lecture.lecTitle }}</h2>
+  </header>
+  <p><strong>{{ lecture.time }}</strong></p>
+  <p>Room {{ lecture.room }}</p>
+  <footer>
+    <p><small>{{ lecture.lecName }}</small></p>
+  </footer>
+</article>
+{% else %}
+<article>
+  <h2>No lectures today</h2>
+</article>
+{% endfor %}
+    {% endblock %}
