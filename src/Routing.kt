@@ -28,14 +28,15 @@ fun Application.configureRouting() {
 }
 
 /**
- * GET / shows the home page: the latest alert (if any) and a card for
- * every feature in [FEATURES].
+ * GET / shows the home page: a card for every feature in [FEATURES], plus
+ * the latest alert (if any) when the user is logged in.
  */
 fun Route.homeRoutes() {
     get("/") {
-        val latestAlert = newestFirst(ALERTS_STORE.readAll()).firstOrNull()
         val model = mutableMapOf<String, Any>("features" to FEATURES)
-        if (latestAlert != null) {
+        val loggedIn = call.sessions.get<UserSession>() != null
+        val latestAlert = newestFirst(ALERTS_STORE.readAll()).firstOrNull()
+        if (loggedIn && latestAlert != null) {
             model["latestAlert"] = latestAlert
         }
         call.respondTemplate("home.peb", model)
